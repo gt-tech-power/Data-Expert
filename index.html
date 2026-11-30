@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Expert — External Admin Panel</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">DE</div>
+      <div>
+        <h1>ডাটা এক্সপার্ট — Admin Panel</h1>
+        <p class="subtitle">শুধুমাত্র সম্মতিপ্রাপ্ত (Opt-in) ব্যবহারকারীর নাম, ফোন মডেল ও দৈনিক অ্যাপ ডেটা</p>
+      </div>
+    </div>
+    <div id="auth-controls" class="auth-controls">
+      <span id="admin-email-pill" class="pill hidden"></span>
+      <button id="btn-signin" class="btn btn-primary">Admin Google Sign-In</button>
+      <button id="btn-signout" class="btn btn-outline hidden">সাইন আউট</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="login-gate" class="card gate-card">
+      <h2>অ্যাডমিন লগইন প্রয়োজন</h2>
+      <p>
+        এই ওয়েব ড্যাশবোর্ডটি Android অ্যাপ থেকে সম্পূর্ণ আলাদা। শুধুমাত্র নির্ধারিত অ্যাডমিন অ্যাকাউন্ট
+        (<code>asraful2853949101@gmail.com</code>) Google Sign-In দিয়ে প্রবেশ করতে পারবেন।
+      </p>
+      <p class="muted">
+        যে ব্যবহারকারীরা অ্যাপের প্রাইভেসি চেকবক্সে টিক দিয়ে ডেভেলপার ভিউ বন্ধ করেছেন, Firestore Security Rules তাদের ডেটা এখানে স্বয়ংক্রিয়ভাবে ব্লক রাখে।
+      </p>
+      <div id="gate-error" class="alert hidden"></div>
+      <button id="btn-signin-hero" class="btn btn-primary btn-lg">Gmail দিয়ে অ্যাডমিন লগইন করুন</button>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">মোট সম্মতিপ্রাপ্ত ইউজার</span>
+          <strong id="kpi-users" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">নির্বাচিত ইউজারের ফোন</span>
+          <strong id="kpi-phone" class="kpi-value kpi-sm">—</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">দৈনিক স্ক্রিন টাইম</span>
+          <strong id="kpi-screentime" class="kpi-value">0m</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">মোট ডেটা (DL + UL)</span>
+          <strong id="kpi-totaldata" class="kpi-value">0 B</strong>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <aside class="card users-pane">
+          <div class="pane-header">
+            <h3>ব্যবহারকারীর তালিকা</h3>
+            <button id="btn-refresh-users" class="btn btn-sm btn-outline">রিফ্রেশ</button>
+          </div>
+          <input id="user-search" type="search" class="input" placeholder="নাম, ইমেইল বা ফোন মডেল খুঁজুন..." />
+          <div id="users-list" class="users-list"></div>
+        </aside>
+
+        <section class="card detail-pane">
+          <div id="detail-empty" class="empty-state">
+            বাম পাশ থেকে একজন ব্যবহারকারী নির্বাচন করুন।
+          </div>
+
+          <div id="detail-content" class="hidden">
+            <div class="detail-header">
+              <div>
+                <h2 id="detail-user-name">—</h2>
+                <p id="detail-user-meta" class="muted">—</p>
+              </div>
+              <div class="detail-actions">
+                <select id="date-select" class="input select-date"></select>
+                <button id="btn-export-csv" class="btn btn-sm btn-outline">CSV ডাউনলোড</button>
+              </div>
+            </div>
+
+            <div class="day-stats-strip">
+              <div><span>ডাউনলোড (↓):</span> <strong id="day-dl">0 B</strong></div>
+              <div><span>আপলোড (↑):</span> <strong id="day-ul">0 B</strong></div>
+              <div><span>আনুমানিক চার্জ:</span> <strong id="day-bat">0.0%</strong></div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>অ্যাপের নাম</th>
+                    <th>সময়</th>
+                    <th>ডাউনলোড (↓)</th>
+                    <th>আপলোড (↑)</th>
+                    <th>মোট ডেটা</th>
+                    <th>চার্জ*</th>
+                  </tr>
+                </thead>
+                <tbody id="apps-tbody"></tbody>
+              </table>
+            </div>
+            <p class="footnote">
+              *চার্জ (%) হলো Android ডিভাইসে অ্যাপ ফোরগ্রাউন্ডে চলার সময় পরিমাপকৃত আনুমানিক ব্যাটারি ড্রপ।
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
